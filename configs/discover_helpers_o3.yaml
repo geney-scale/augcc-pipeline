@@ -1,0 +1,8 @@
+# Configuration for discovering helper functions with o3
+model: openai/o3
+num_helpers: 25
+sample_size: 100
+temperature: 1.0  # o3 only supports temperature=1.0
+prompt_style: structured
+format_hint: yaml
+max_tokens: 6000

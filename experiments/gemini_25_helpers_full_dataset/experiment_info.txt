@@ -1,0 +1,8 @@
+Experiment: gemini_25_helpers_full_dataset
+Date: Mon Aug 25 06:32:39 UTC 2025
+Model: gemini/gemini-2.5-pro
+Num Helpers: 25
+Input Directory: /tmp/code_contests_for_helpers
+Config File: configs/discover_helpers_gemini.yaml
+
+Command: python scripts/discover_helpers.py --input-dir /tmp/code_contests_for_helpers --model gemini/gemini-2.5-pro --num-helpers 25 --sample-size 300 --temperature 0.5 --prompt-style structured --format-hint auto --max-tokens 6000 --output experiments/gemini_25_helpers_full_dataset/helper_library.py

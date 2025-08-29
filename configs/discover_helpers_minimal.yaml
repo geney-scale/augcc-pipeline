@@ -1,0 +1,8 @@
+# Configuration for discovering a minimal set of essential helpers
+model: openai/gpt-4
+num_helpers: 10  # Focus on only the most essential helpers
+sample_size: 100
+temperature: 0.3  # Lower temperature for more focused output
+prompt_style: structured
+format_hint: yaml
+max_tokens: 3000

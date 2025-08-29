@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+experiments/*/raw_response.txt
+experiments/*/prompt.txt
+datasets/*.hf/
+datasets/*.jsonl
+*.log
+.cache/
+
+# Large data files
+*.json
+!configs/*.json
+*.jsonl
+
+# Temporary files
+tmp/
+temp/

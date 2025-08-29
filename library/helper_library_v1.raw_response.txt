@@ -1,0 +1,299 @@
+Here are the helper functions with their Python function signatures and docstrings:
+
+I/O Helpers:
+1. read_integers:
+   ```python
+   def read_integers() -> List[int]:
+       """
+       Reads a line of space-separated integers from standard input.
+       Returns:
+           A list of integers.
+       """
+   ```
+2. read_string:
+   ```python
+   def read_string() -> str:
+       """
+       Reads a line of string from standard input.
+       Returns:
+           A string.
+       """
+   ```
+3. read_graph:
+   ```python
+   def read_graph(n: int) -> List[Tuple[int, int]]:
+       """
+       Reads a graph structure from standard input. Each edge is represented by a pair of integers on its own line.
+       Parameters:
+           n: The number of edges in the graph.
+       Returns:
+           A list of tuples, each tuple representing an edge.
+       """
+   ```
+
+Math Utilities:
+4. gcd:
+   ```python
+   def gcd(a: int, b: int) -> int:
+       """
+       Calculates the greatest common divisor of two integers.
+       Parameters:
+           a, b: The two integers.
+       Returns:
+           The greatest common divisor of a and b.
+       """
+   ```
+5. lcm:
+   ```python
+   def lcm(a: int, b: int) -> int:
+       """
+       Calculates the least common multiple of two integers.
+       Parameters:
+           a, b: The two integers.
+       Returns:
+           The least common multiple of a and b.
+       """
+   ```
+6. mod_pow:
+   ```python
+   def mod_pow(a: int, b: int, m: int) -> int:
+       """
+       Calculates the power of a number modulo m.
+       Parameters:
+           a: The base.
+           b: The exponent.
+           m: The modulus.
+       Returns:
+           The result of a^b mod m.
+       """
+   ```
+7. mod_inv:
+   ```python
+   def mod_inv(a: int, m: int) -> int:
+       """
+       Calculates the multiplicative inverse of a modulo m.
+       Parameters:
+           a: The number.
+           m: The modulus.
+       Returns:
+           The multiplicative inverse of a modulo m.
+       """
+   ```
+8. nCr:
+   ```python
+   def nCr(n: int, r: int) -> int:
+       """
+       Calculates the binomial coefficient C(n, r).
+       Parameters:
+           n: The total number of items.
+           r: The number of items to choose.
+       Returns:
+           The number of ways to choose r items from a set of n items.
+       """
+   ```
+
+Graph/Tree Helpers:
+9. bfs:
+   ```python
+   def bfs(graph: List[List[int]], start: int) -> List[int]:
+       """
+       Performs breadth-first search on a graph.
+       Parameters:
+           graph: The adjacency list representation of the graph.
+           start: The starting node.
+       Returns:
+           A list of distances from the starting node to each other node.
+       """
+   ```
+10. dfs:
+    ```python
+    def dfs(graph: List[List[int]], start: int) -> List[int]:
+        """
+        Performs depth-first search on a graph.
+        Parameters:
+            graph: The adjacency list representation of the graph.
+            start: The starting node.
+        Returns:
+            A list of distances from the starting node to each other node.
+        """
+    ```
+11. shortest_path:
+    ```python
+    def shortest_path(graph: List[List[Tuple[int, int]]], start: int) -> List[int]:
+        """
+        Calculates the shortest path from a starting node to all other nodes in a weighted graph using Dijkstra's algorithm.
+        Parameters:
+            graph: The adjacency list representation of the graph, where each edge is a tuple of (node, weight).
+            start: The starting node.
+        Returns:
+            A list of shortest distances from the starting node to each other node.
+        """
+    ```
+12. tree_dfs:
+    ```python
+    def tree_dfs(graph: List[List[int]], start: int) -> List[int]:
+        """
+        Performs depth-first search on a tree (a connected graph without cycles).
+        Parameters:
+            graph: The adjacency list representation of the tree.
+            start: The root of the tree.
+        Returns:
+            A list of parent nodes for each node in the tree.
+        """
+    ```
+
+Array/String Helpers:
+13. prefix_sum:
+    ```python
+    def prefix_sum(arr: List[int]) -> List[int]:
+        """
+        Calculates the prefix sum of an array.
+        Parameters:
+            arr: The input array.
+        Returns:
+            The prefix sum array.
+        """
+    ```
+14. suffix_sum:
+    ```python
+    def suffix_sum(arr: List[int]) -> List[int]:
+        """
+        Calculates the suffix sum of an array.
+        Parameters:
+            arr: The input array.
+        Returns:
+            The suffix sum array.
+        """
+    ```
+15. longest_increasing_subsequence:
+    ```python
+    def longest_increasing_subsequence(arr: List[int]) -> List[int]:
+        """
+        Finds the longest increasing subsequence in an array.
+        Parameters:
+            arr: The input array.
+        Returns:
+            The longest increasing subsequence.
+        """
+    ```
+16. string_sort:
+    ```python
+    def string_sort(s: str) -> str:
+        """
+        Sorts the characters in a string in non-descending order.
+        Parameters:
+            s: The input string.
+        Returns:
+            The sorted string.
+        """
+    ```
+17. can_form_string:
+    ```python
+    def can_form_string(s: str, arr: List[str]) -> bool:
+        """
+        Checks whether a string can be formed from a list of strings.
+        Parameters:
+            s: The target string.
+            arr: The list of strings.
+        Returns:
+            True if the target string can be formed, False otherwise.
+        """
+    ```
+
+Geometry Helpers:
+18. distance:
+    ```python
+    def distance(p1: Tuple[float, float], p2: Tuple[float, float]) -> float:
+        """
+        Calculates the Euclidean distance between two points in a 2D space.
+        Parameters:
+            p1, p2: The two points, each represented as a tuple of (x, y).
+        Returns:
+            The Euclidean distance between the two points.
+        """
+    ```
+19. triangle_area:
+    ```python
+    def triangle_area(p1: Tuple[float, float], p2: Tuple[float, float], p3: Tuple[float, float]) -> float:
+        """
+        Calculates the area of a triangle given its three vertices in a 2D space.
+        Parameters:
+            p1, p2, p3: The three vertices of the triangle, each represented as a tuple of (x, y).
+        Returns:
+            The area of the triangle.
+        """
+    ```
+
+Data Structure Helpers:
+20. fenwick_tree_sum:
+    ```python
+    def fenwick_tree_sum(tree: List[int], idx: int) -> int:
+        """
+        Calculates the prefix sum in a Fenwick tree (binary indexed tree) up to a given index.
+        Parameters:
+            tree: The Fenwick tree.
+            idx: The index.
+        Returns:
+            The prefix sum up to the index.
+        """
+    ```
+21. fenwick_tree_update:
+    ```python
+    def fenwick_tree_update(tree: List[int], idx: int, val: int):
+        """
+        Updates a value in a Fenwick tree (binary indexed tree) at a given index.
+        Parameters:
+            tree: The Fenwick tree.
+            idx: The index.
+            val: The new value to be added.
+        """
+    ```
+
+General Utilities:
+22. binary_search:
+    ```python
+    def binary_search(arr: List[int], target: int) -> int:
+        """
+        Performs binary search on a sorted array.
+        Parameters:
+            arr: The sorted array.
+            target: The target value.
+        Returns:
+            The index of the target value in the array, or -1 if the target value is not found.
+        """
+    ```
+23. coordinate_compression:
+    ```python
+    def coordinate_compression(arr: List[int]) -> List[int]:
+        """
+        Performs coordinate compression on an array.
+        Parameters:
+            arr: The input array.
+        Returns:
+            The array after coordinate compression, where each element is replaced by its rank in the sorted array.
+        """
+    ```
+24. lower_bound:
+    ```python
+    def lower_bound(arr: List[int], target: int) -> int:
+        """
+        Finds the first position in a sorted array where the target value can be inserted without breaking the sorting.
+        Parameters:
+            arr: The sorted array.
+            target: The target value.
+        Returns:
+            The index of the first position where the target value can be inserted.
+        """
+    ```
+25. upper_bound:
+    ```python
+    def upper_bound(arr: List[int], target: int) -> int:
+        """
+        Finds the last position in a sorted array where the target value can be inserted without breaking the sorting.
+        Parameters:
+            arr: The sorted array.
+            target: The target value.
+        Returns:
+            The index of the last position where the target value can be inserted.
+        """
+    ```

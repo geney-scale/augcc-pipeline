@@ -1,0 +1,118 @@
+You are designing a reusable helper library for competitive programming contests. 
+Based on analyzing 105 problems, design 25 general-purpose helper functions that would be most useful across many problems.
+
+Problem Set Analysis:
+- Total problems analyzed: 105
+- Common I/O formats: {'line_by_line': 70, 'multiple_test_cases': 17, 'graph': 10, 'grid/matrix': 2}
+- Common topics: {'graphs': 15, 'geometry': 15, 'modular_arithmetic': 7, 'primes': 4, 'sorting': 4, 'dynamic_programming': 3, 'number_theory': 2, 'binary_search': 2}
+- Difficulty distribution: {'hard': 41, 'medium': 12, 0: 37, 6: 2, 'easy': 9, 2: 1, 3: 2, 1: 1}
+
+Example problems from the dataset:
+Problem 1 (2, rating: 2000):
+  There are n robots driving along an OX axis. There are also two walls: one is at coordinate 0 and one is at coordinate m.
+  
+  The i-th robot starts at an integer coordinate x_i~(0 < x_i < m) and moves either left (towards the 0) or right with the speed of 1 unit per second. No two robots start at the same coordinate.
+  
+  Whenever a robot reaches a wall, it turns around instantly and continues his ride in the opposite direction with the same speed....
+Problem 2 (2, rating: 1900):
+  A subsequence of length |x| of string s = s1s2... s|s| (where |s| is the length of string s) is a string x = sk1sk2... sk|x| (1 ≤ k1 < k2 < ... < k|x| ≤ |s|).
+  
+  You've got two strings — s and t. Let's consider all subsequences of string s, coinciding with string t. Is it true that each character of string s occurs in at least one of these subsequences? In other words, is it true that for all i (1 ≤ i ≤ |s|), there is such subsequence x = sk1sk2... sk|x| of string s, that x = t and for some j (1 ≤ j ≤ |x|) kj = i.
+  
+  Input...
+Problem 3 (2, rating: 1200):
+  Mishka has got n empty boxes. For every i (1 ≤ i ≤ n), i-th box is a cube with side length ai.
+  
+  Mishka can put a box i into another box j if the following conditions are met:
+  
+    * i-th box is not put into another box; ...
+Problem 4 (2, rating: 2300):
+  You are given a table a of size 2 × n (i.e. two rows and n columns) consisting of integers from 1 to n.
+  
+  In one move, you can choose some column j (1 ≤ j ≤ n) and swap values a_{1, j} and a_{2, j} in it. Each column can be chosen no more than once.
+  
+  Your task is to find the minimum number of moves required to obtain permutations of size n in both first and second rows of the table or determine if it is impossible to do that....
+Problem 5 (2, rating: 2200):
+  In Berland prime numbers are fashionable — the respectable citizens dwell only on the floors with numbers that are prime numbers. The numismatists value particularly high the coins with prime nominal values. All the prime days are announced holidays!
+  
+  Yet even this is not enough to make the Berland people happy. On the main street of the capital stand n houses, numbered from 1 to n. The government decided to paint every house a color so that the sum of the numbers of the houses painted every color is a prime number.
+  
+  However it turned out that not all the citizens approve of this decision — many of them protest because they don't want many colored houses on the capital's main street. That's why it is decided to use the minimal possible number of colors. The houses don't have to be painted consecutively, but every one of n houses should be painted some color. The one-colored houses should not stand consecutively, any way of painting is acceptable....
+Problem 6 (7, rating: 0):
+  Pablo Squarson is a well-known cubism artist. This year's theme for Pablo Squarson is "Squares". Today we are visiting his studio to see how his masterpieces are given birth.
+  
+  At the center of his studio, there is a huuuuuge table and beside it are many, many squares of the same size. Pablo Squarson puts one of the squares on the table. Then he places some other squares on the table in sequence. It seems his methodical nature forces him to place each square side by side to the one that he already placed on, with machine-like precision.
+  
+  Oh! The first piece of artwork is done. Pablo Squarson seems satisfied with it. Look at his happy face....
+Problem 7 (2, rating: 2400):
+  In the Catowice city next weekend the cat contest will be held. However, the jury members and the contestants haven't been selected yet. There are n residents and n cats in the Catowice, and each resident has exactly one cat living in his house. The residents and cats are numbered with integers from 1 to n, where the i-th cat is living in the house of i-th resident.
+  
+  Each Catowice resident is in friendship with several cats, including the one living in his house. In order to conduct a contest, at least one jury member is needed and at least one cat contestant is needed. Of course, every jury member should know none of the contestants. For the contest to be successful, it's also needed that the number of jury members plus the number of contestants is equal to n.
+  
+  Please help Catowice residents to select the jury and the contestants for the upcoming competition, or determine that it's impossible to do....
+Problem 8 (2, rating: 2500):
+  Egor is a famous Russian singer, rapper, actor and blogger, and finally he decided to give a concert in the sunny Republic of Dagestan.
+  
+  There are n cities in the republic, some of them are connected by m directed roads without any additional conditions. In other words, road system of Dagestan represents an arbitrary directed graph. Egor will arrive to the city 1, travel to the city n by roads along some path, give a concert and fly away.
+  
+  As any famous artist, Egor has lots of haters and too annoying fans, so he can travel only by safe roads. There are two types of the roads in Dagestan, black and white: black roads are safe at night only, and white roads — in the morning. Before the trip Egor's manager's going to make a schedule: for each city he'll specify it's color, black or white, and then if during the trip they visit some city, the only time they can leave it is determined by the city's color: night, if it's black, and morning, if it's white. After creating the schedule Egor chooses an available path from 1 to n, and for security reasons it has to be the shortest possible....
+Problem 9 (2, rating: 1200):
+  Misha and Vanya have played several table tennis sets. Each set consists of several serves, each serve is won by one of the players, he receives one point and the loser receives nothing. Once one of the players scores exactly k points, the score is reset and a new set begins.
+  
+  Across all the sets Misha scored a points in total, and Vanya scored b points. Given this information, determine the maximum number of sets they could have played, or that the situation is impossible.
+  
+  Note that the game consisted of several complete sets....
+Problem 10 (6, rating: 0):
+  Tak performed the following action N times: rolling two dice. The result of the i-th roll is D_{i,1} and D_{i,2}.
+  
+  Check if doublets occurred at least three times in a row. Specifically, check if there exists at lease one i such that D_{i,1}=D_{i,2}, D_{i+1,1}=D_{i+1,2} and D_{i+2,1}=D_{i+2,2} hold.
+  
+  Constraints...
+
+Design 25 helper functions covering these categories:
+1. **I/O Helpers** (3-4 functions): Common input parsing patterns
+2. **Math Utilities** (5-6 functions): GCD, LCM, modular arithmetic, combinatorics
+3. **Graph/Tree Helpers** (4-5 functions): BFS, DFS, shortest path, tree operations
+4. **Array/String Helpers** (4-5 functions): Common manipulations and algorithms
+5. **Geometry Helpers** (2-3 functions): Distance, area, angle calculations
+6. **Data Structure Helpers** (2-3 functions): Useful data structure operations
+7. **General Utilities** (2-3 functions): Binary search variants, coordinate compression, etc.
+
+For each helper function, provide:
+- A clear, descriptive name
+- Complete Python function signature with type hints
+- Comprehensive docstring explaining purpose, parameters, returns, and examples
+- Efficient, correct implementation
+
+Focus on functions that:
+- Are genuinely reusable across multiple problems
+- Save significant implementation time
+- Handle edge cases properly
+- Are not trivial one-liners
+
+
+Output as a YAML list where each helper has these fields:
+- function_name: The function name
+- function_signature: The complete signature with type hints
+- docstring: The docstring (as a multiline string)
+- implementation: The complete implementation (as a multiline string)
+
+Example format:
+```yaml
+- function_name: gcd
+  function_signature: "def gcd(a: int, b: int) -> int:"
+  docstring: |
+    Calculate greatest common divisor of two numbers.
+    
+    Args:
+        a: First number
+        b: Second number
+    
+    Returns:
+        Greatest common divisor
+  implementation: |
+    def gcd(a: int, b: int) -> int:
+        while b:
+            a, b = b, a % b
+        return a
+```

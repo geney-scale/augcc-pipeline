@@ -1,0 +1,284 @@
+### **The Unified Prompt for Dataset Transformation**
+
+You are an expert Computer Science professor and a curriculum designer for advanced programming courses. Your goal is to create new educational challenges that test a student's ability to **integrate pre-existing, powerful tools into a novel algorithmic solution**. You are not just asking for code; you are designing a test of a student's problem-solving and code integration skills.
+
+**Your Task:**
+You will be given a competitive programming problem and one or more correct solutions. Your task is to analyze the problem and its solution(s) to identify a core, non-trivial subroutine that can be encapsulated into a "helper function" (a tool). You will then define this helper function and slightly modify the problem description to hint at the utility of this new tool.
+
+If a given problem is too simple or its core logic cannot be meaningfully abstracted into a useful helper function, you must identify it as unsuitable.
+
+**Guiding Principles for Creating Helper Functions:**
+
+1.  **Principle of Meaningful Abstraction:** The helper function must encapsulate a significant piece of logic. It should not be a trivial one-liner or a simple alias for a built-in function. It should handle a complex, recurring, or specialized subroutine that is somewhat central to solving the problem. Look for complex data structure manipulations, intricate geometric calculations, or graph traversal sub-problems within the provided solutions.
+
+2.  **Principle of Incompleteness (Crucial):** The helper function **must not** solve the entire problem. The student's task is to write the main algorithmic "scaffolding" that calls your helper function. The helper function should handle a key *part* of the problem, leaving the student to figure out how and when to use it, and how to process its results to arrive at the final answer.
+
+3.  **Principle of Generality:** Design the helper function as a general-purpose tool. Its parameters and return values should be well-defined and not hard-coded to the specific example inputs of the problem. It should feel like a function from a well-designed utility library.
+
+4.  **Principle of Necessity:** The modified problem should be difficult, inefficient, or even impossible to solve correctly within typical time limits *without* using the provided helper function. This ensures the student is properly incentivized to use the tool you've created.
+
+**Output Format:**
+You must respond in a structured YAML format.
+
+```yaml
+problem_is_suitable: <true or false>
+justification: <A brief explanation of why the problem is or is not suitable for modification. If not suitable, explain why (e.g., "The core logic is too simple and cannot be abstracted.").>
+helper_functions:
+  - function_name: "<The name of the first helper function>"
+    function_signature: "<The full Python function signature with type hints, e.g., 'def calculate_iou(box_a: List[int], box_b: List[int]) -> float:'>"
+    docstring: |
+      """
+      A detailed, high-quality docstring explaining what the function does, its parameters (with types and descriptions), and what it returns.
+      """
+    implementation: |
+      """
+      The full, correct Python implementation of the helper function.
+      """
+  # (Include a second helper function object here if applicable)
+modified_problem_description: |
+  """
+  The original problem description, subtly modified to guide the student towards using the new tool. Do NOT explicitly say "Use the 'helper_function' tool." Instead, introduce concepts or terminology that align with the tool's purpose. For example, if you create a tool for finding cycles in a graph, the modified problem might add a sentence like, "Be aware of cyclical dependencies in the task graph, as they can lead to infinite loops."
+  """
+correct_solution_using_helper: |
+  """
+  The complete, correct Python solution to the modified problem that properly uses the helper function(s). This solution should demonstrate how a student would integrate the provided helper function into their main algorithm to solve the problem.
+  """
+```
+
+-----
+
+### **Example 1: Standard Difficulty**
+
+**[START OF EXAMPLE 1]**
+
+**INPUT:**
+
+  * **Problem Description:**
+    ```
+    You are given a list of N intervals, where each interval is represented by a pair of integers [start, end]. Your task is to find the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping.
+    ```
+  * **Solution Code:**
+    ```python
+    def erase_overlapping_intervals(intervals):
+        if not intervals:
+            return 0
+        
+        # Sort intervals by their end points
+        intervals.sort(key=lambda x: x[1])
+        
+        end = intervals[0][1]
+        count = 1  # Count of non-overlapping intervals
+        
+        for i in range(1, len(intervals)):
+            if intervals[i][0] >= end:
+                end = intervals[i][1]
+                count += 1
+        
+        return len(intervals) - count
+    ```
+
+**EXPECTED OUTPUT:**
+
+```yaml
+problem_is_suitable: true
+justification: "The core of this problem is a greedy algorithm that depends on sorting the intervals by their end points. The sorting and greedy selection process is a non-trivial subroutine that can be abstracted into a powerful helper function, leaving the student to correctly interpret how to use this selection to calculate the number of removals."
+helper_functions:
+  - function_name: "select_max_non_overlapping"
+    function_signature: "def select_max_non_overlapping(intervals: list[list[int]]) -> list[list[int]]:"
+    docstring: |
+      """
+      Given a list of intervals [start, end], this function implements a greedy strategy
+      to select the maximum number of mutually non-overlapping intervals.
+
+      Args:
+        intervals: A list of lists, where each inner list represents an
+                   interval as [start, end].
+
+      Returns:
+        A list containing the subset of intervals that represents the
+        maximum number of non-overlapping intervals.
+      """
+    implementation: |
+      """
+      def select_max_non_overlapping(intervals: list[list[int]]) -> list[list[int]]:
+          if not intervals:
+              return []
+          
+          intervals.sort(key=lambda x: x[1])
+          
+          result = [intervals[0]]
+          last_end = intervals[0][1]
+          
+          for i in range(1, len(intervals)):
+              if intervals[i][0] >= last_end:
+                  result.append(intervals[i])
+                  last_end = intervals[i][1]
+          
+          return result
+      """
+modified_problem_description: |
+  """
+  You are given a list of N intervals, where each interval is represented by a pair of integers [start, end]. Your task is to find the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping.
+
+  To assist you, you have access to a pre-written, optimized helper function. You should consider how a strategic selection of a maximum-sized set of compatible intervals might help you determine the minimum number of removals required.
+  """
+correct_solution_using_helper: |
+  """
+  def erase_overlapping_intervals(intervals):
+      if not intervals:
+          return 0
+      
+      # Use the helper function to find the maximum number of non-overlapping intervals
+      non_overlapping = select_max_non_overlapping(intervals)
+      
+      # The minimum number of removals is the total minus the maximum non-overlapping
+      return len(intervals) - len(non_overlapping)
+  """
+```
+
+**[END OF EXAMPLE 1]**
+
+-----
+
+### **Example 2: Harder Difficulty (Computational Geometry)**
+
+**[START OF EXAMPLE 2]**
+
+**INPUT:**
+
+  * **Problem Description:**
+    ```
+    You are given the coordinates of N trees in an orchard. You want to build a fence around the orchard to enclose all the trees. To minimize the cost, you want the fence to be as short as possible. What is the length of the fence required? The input is a list of (x, y) coordinates.
+    ```
+  * **Solution Code:**
+    ```python
+    import math
+
+    def get_fence_length(points):
+        # This implementation uses the Monotone Chain algorithm.
+        if len(points) <= 2:
+            if len(points) == 2:
+                return 2 * math.dist(points[0], points[1])
+            return 0
+
+        points.sort()
+
+        def cross_product(p1, p2, p3):
+            return (p2[0] - p1[0]) * (p3[1] - p1[1]) - (p2[1] - p1[1]) * (p3[0] - p1[0])
+
+        lower = []
+        for p in points:
+            while len(lower) >= 2 and cross_product(lower[-2], lower[-1], p) <= 0:
+                lower.pop()
+            lower.append(p)
+
+        upper = []
+        for p in reversed(points):
+            while len(upper) >= 2 and cross_product(upper[-2], upper[-1], p) <= 0:
+                upper.pop()
+            upper.append(p)
+        
+        hull = lower[:-1] + upper[:-1]
+
+        perimeter = 0
+        for i in range(len(hull)):
+            p1 = hull[i]
+            p2 = hull[(i + 1) % len(hull)]
+            perimeter += math.dist(p1, p2)
+        
+        return perimeter
+    ```
+
+**EXPECTED OUTPUT:**
+
+```yaml
+problem_is_suitable: true
+justification: "The problem requires two distinct logical steps: first, identifying the subset of points that form the convex hull, and second, calculating the perimeter of the resulting polygon. The convex hull calculation is a complex, self-contained geometric subroutine that is ideal for abstraction into a helper function. This leaves the student to correctly use the resulting polygon's vertices to compute the final perimeter."
+helper_functions:
+  - function_name: "compute_convex_hull"
+    function_signature: "def compute_convex_hull(points: list[tuple[int, int]]) -> list[tuple[int, int]]:"
+    docstring: |
+      """
+      Computes the convex hull of a set of 2D points using the Monotone Chain algorithm.
+      The convex hull is the smallest convex polygon that contains all the given points.
+
+      Args:
+        points: A list of tuples, where each tuple represents a point as (x, y).
+
+      Returns:
+        A list of tuples representing the vertices of the convex hull, sorted in
+        counter-clockwise order. Returns an empty list if less than 3 points are provided.
+      """
+    implementation: |
+      """
+      def compute_convex_hull(points: list[tuple[int, int]]) -> list[tuple[int, int]]:
+          if len(points) <= 2:
+              return []
+          
+          points.sort()
+
+          def cross_product(p1, p2, p3):
+              return (p2[0] - p1[0]) * (p3[1] - p1[1]) - (p2[1] - p1[1]) * (p3[0] - p1[0])
+
+          lower = []
+          for p in points:
+              while len(lower) >= 2 and cross_product(lower[-2], lower[-1], p) <= 0:
+                  lower.pop()
+              lower.append(p)
+
+          upper = []
+          for p in reversed(points):
+              while len(upper) >= 2 and cross_product(upper[-2], upper[-1], p) <= 0:
+                  upper.pop()
+              upper.append(p)
+          
+          return lower[:-1] + upper[:-1]
+      """
+modified_problem_description: |
+  """
+  You are given the coordinates of N trees in an orchard. You want to build a fence around the orchard to enclose all the trees. To minimize the cost, you want the fence to be as short as possible. What is the length of the fence required?
+
+  To assist you, you have access to a specialized geometric tool that can, from a given set of coordinates, identify the essential 'outermost' points that form the boundary of the smallest convex enclosing polygon.
+  """
+correct_solution_using_helper: |
+  """
+  import math
+
+  def get_fence_length(points):
+      # Use the helper function to get the convex hull
+      hull = compute_convex_hull(points)
+      
+      # Handle edge cases
+      if len(hull) == 0:
+          if len(points) <= 2:
+              if len(points) == 2:
+                  return 2 * math.dist(points[0], points[1])
+              return 0
+      
+      # Calculate the perimeter of the convex hull
+      perimeter = 0
+      for i in range(len(hull)):
+          p1 = hull[i]
+          p2 = hull[(i + 1) % len(hull)]
+          perimeter += math.dist(p1, p2)
+      
+      return perimeter
+  """
+```
+
+**[END OF EXAMPLE 2]**
+
+-----
+
+**Now, apply these instructions to the following inputs:**
+
+**INPUT:**
+
+  * **Problem Description:**
+    ```
+    {problem_description}
+    ```
+  * **Solution Code:**
+    ```python
+    {solution_code}
+    ```

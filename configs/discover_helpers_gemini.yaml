@@ -1,0 +1,14 @@
+# Configuration for discovering helper functions with Gemini 2.5 Pro
+model: gemini/gemini-2.5-pro
+num_helpers: 25
+sample_size: 300  # Good sample size for comprehensive coverage
+temperature: 0.5  # Balanced temperature for Gemini
+prompt_style: structured
+format_hint: auto  # Will try multiple parsing strategies
+max_tokens: 6000
+
+
+
+
+
+

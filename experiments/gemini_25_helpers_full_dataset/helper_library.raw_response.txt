@@ -1,0 +1,274 @@
+```yaml
+- function_name: read_ints
+  function_signature: "def read_ints() -> list[int]:"
+  docstring: |
+    Reads a line of space-separated integers from standard input.
+    Uses fast I/O.
+
+    Returns:
+        A list of integers.
+
+    Example:
+        Input: "10 20 30"
+        Returns: [10, 20, 30]
+  implementation: |
+    import sys
+
+    def read_ints() -> list[int]:
+        """Reads a line of space-separated integers from standard input."""
+        return list(map(int, sys.stdin.readline().strip().split()))
+
+- function_name: read_str
+  function_signature: "def read_str() -> str:"
+  docstring: |
+    Reads a single line from standard input as a string, stripping whitespace.
+    Uses fast I/O.
+
+    Returns:
+        The input line as a string.
+
+    Example:
+        Input: "  hello world  "
+        Returns: "hello world"
+  implementation: |
+    import sys
+
+    def read_str() -> str:
+        """Reads a single line from standard input as a string."""
+        return sys.stdin.readline().strip()
+
+- function_name: read_grid
+  function_signature: "def read_grid(n: int) -> list[list[int]]:"
+  docstring: |
+    Reads a grid of size n x m from standard input.
+    Assumes each row is a line of space-separated integers.
+
+    Args:
+        n: The number of rows in the grid.
+
+    Returns:
+        A 2D list representing the grid.
+  implementation: |
+    import sys
+
+    def read_grid(n: int) -> list[list[int]]:
+        """Reads a grid of size n x m from standard input."""
+        grid = []
+        for _ in range(n):
+            row = list(map(int, sys.stdin.readline().strip().split()))
+            grid.append(row)
+        return grid
+
+- function_name: gcd
+  function_signature: "def gcd(a: int, b: int) -> int:"
+  docstring: |
+    Calculates the greatest common divisor (GCD) of two integers.
+    Uses the Euclidean algorithm.
+
+    Args:
+        a: The first integer.
+        b: The second integer.
+
+    Returns:
+        The greatest common divisor of a and b.
+  implementation: |
+    def gcd(a: int, b: int) -> int:
+        """Calculates the greatest common divisor of two integers."""
+        while b:
+            a, b = b, a % b
+        return a
+
+- function_name: lcm
+  function_signature: "def lcm(a: int, b: int) -> int:"
+  docstring: |
+    Calculates the least common multiple (LCM) of two integers.
+
+    Args:
+        a: The first integer.
+        b: The second integer.
+
+    Returns:
+        The least common multiple of a and b.
+  implementation: |
+    def gcd(a: int, b: int) -> int:
+        while b:
+            a, b = b, a % b
+        return a
+
+    def lcm(a: int, b: int) -> int:
+        """Calculates the least common multiple of two integers."""
+        if a == 0 or b == 0:
+            return 0
+        return abs(a * b) // gcd(a, b)
+
+- function_name: power
+  function_signature: "def power(base: int, exp: int, mod: int) -> int:"
+  docstring: |
+    Calculates (base^exp) % mod using binary exponentiation (exponentiation by squaring).
+    This is much faster than the naive approach for large exponents.
+
+    Args:
+        base: The base number.
+        exp: The exponent.
+        mod: The modulus.
+
+    Returns:
+        The result of (base^exp) % mod.
+  implementation: |
+    def power(base: int, exp: int, mod: int) -> int:
+        """Calculates (base^exp) % mod using binary exponentiation."""
+        res = 1
+        base %= mod
+        while exp > 0:
+            if exp % 2 == 1:
+                res = (res * base) % mod
+            base = (base * base) % mod
+            exp //= 2
+        return res
+
+- function_name: mod_inverse
+  function_signature: "def mod_inverse(n: int, mod: int) -> int:"
+  docstring: |
+    Calculates the modular multiplicative inverse of n modulo mod.
+    This implementation uses Fermat's Little Theorem, which requires `mod` to be a prime number.
+    The inverse of n is a number x such that (n * x) % mod = 1.
+
+    Args:
+        n: The number to find the inverse of.
+        mod: The modulus (must be a prime number).
+
+    Returns:
+        The modular inverse of n modulo mod.
+  implementation: |
+    def power(base: int, exp: int, mod: int) -> int:
+        res = 1
+        base %= mod
+        while exp > 0:
+            if exp % 2 == 1:
+                res = (res * base) % mod
+            base = (base * base) % mod
+            exp //= 2
+        return res
+
+    def mod_inverse(n: int, mod: int) -> int:
+        """Calculates the modular multiplicative inverse of n modulo mod."""
+        return power(n, mod - 2, mod)
+
+- function_name: sieve
+  function_signature: "def sieve(n: int) -> list[bool]:"
+  docstring: |
+    Generates primes up to n using the Sieve of Eratosthenes.
+
+    Args:
+        n: The upper limit for prime generation (inclusive).
+
+    Returns:
+        A boolean list `is_prime` of size n+1, where is_prime[i] is True if i is prime.
+  implementation: |
+    def sieve(n: int) -> list[bool]:
+        """Generates primes up to n using the Sieve of Eratosthenes."""
+        is_prime = [True] * (n + 1)
+        if n >= 0:
+            is_prime[0] = False
+        if n >= 1:
+            is_prime[1] = False
+        for p in range(2, int(n**0.5) + 1):
+            if is_prime[p]:
+                for multiple in range(p * p, n + 1, p):
+                    is_prime[multiple] = False
+        return is_prime
+
+- function_name: prime_factorize
+  function_signature: "def prime_factorize(n: int) -> dict[int, int]:"
+  docstring: |
+    Finds the prime factorization of a given integer n.
+
+    Args:
+        n: The integer to factorize.
+
+    Returns:
+        A dictionary where keys are prime factors and values are their exponents.
+        Example: prime_factorize(360) returns {2: 3, 3: 2, 5: 1}
+  implementation: |
+    from collections import Counter
+
+    def prime_factorize(n: int) -> dict[int, int]:
+        """Finds the prime factorization of a given integer n."""
+        factors = Counter()
+        d = 2
+        while d * d <= n:
+            while n % d == 0:
+                factors[d] += 1
+                n //= d
+            d += 1
+        if n > 1:
+            factors[n] += 1
+        return dict(factors)
+
+- function_name: Combinatorics
+  function_signature: "class Combinatorics:"
+  docstring: |
+    A class to handle combinatorial calculations (nCr, nPr) modulo a prime number.
+    Precomputes factorials and inverse factorials for O(1) query time.
+
+    Attributes:
+        n_max: The maximum value for n.
+        mod: The modulus (must be a prime number).
+  implementation: |
+    class Combinatorics:
+        """
+        Class for combinatorial calculations (nCr, nPr) modulo a prime.
+        Precomputes factorials and their modular inverses.
+        """
+        def __init__(self, n_max: int, mod: int):
+            self.n_max = n_max
+            self.mod = mod
+            self.fact = [1] * (n_max + 1)
+            self.inv_fact = [1] * (n_max + 1)
+            for i in range(1, n_max + 1):
+                self.fact[i] = (self.fact[i - 1] * i) % self.mod
+            
+            self.inv_fact[n_max] = pow(self.fact[n_max], mod - 2, mod)
+            for i in range(n_max - 1, -1, -1):
+                self.inv_fact[i] = (self.inv_fact[i + 1] * (i + 1)) % self.mod
+
+        def nCr(self, n: int, r: int) -> int:
+            """Calculates nCr % mod."""
+            if r < 0 or r > n:
+                return 0
+            num = self.fact[n]
+            den = (self.inv_fact[r] * self.inv_fact[n - r]) % self.mod
+            return (num * den) % self.mod
+
+- function_name: bfs
+  function_signature: "def bfs(graph: list[list[int]], start_node: int) -> list[int]:"
+  docstring: |
+    Performs a Breadth-First Search on a graph.
+    
+    Args:
+        graph: An adjacency list representation of the graph.
+        start_node: The node to start the search from (0-indexed).
+
+    Returns:
+        A list of distances from the start_node to all other nodes.
+        -1 indicates an unreachable node.
+  implementation: |
+    from collections import deque
+
+    def bfs(graph: list[list[int]], start_node: int) -> list[int]:
+        """Performs a Breadth-First Search on a graph."""
+        n = len(graph)
+        distances = [-1] * n
+        distances[start_node] = 0
+        queue = deque([start_node])
+        
+        while queue:
+            u = queue.popleft()
+            for v in graph[u]:
+                if distances[v] == -1:
+                    distances[v] = distances[u] + 1
+                    queue.append(v)
+        return distances
+
+- function_name: dfs_iterative
+  function_signature: "def dfs_iterative(graph: list[list[int]], start_node: int) ->

@@ -1,0 +1,8 @@
+# Configuration for discovering helper functions with GPT-4
+model: openai/gpt-4
+num_helpers: 30
+sample_size: 200
+temperature: 0.7
+prompt_style: structured
+format_hint: auto
+max_tokens: 6000

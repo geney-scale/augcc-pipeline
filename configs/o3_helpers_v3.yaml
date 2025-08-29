@@ -1,0 +1,10 @@
+# Configuration for o3 helper generation experiment
+exp_name: o3_helpers_v3
+input_dir: /tmp/dm-code_contests_trimmed
+prompt: prompts/o3_helpers_v1.txt
+model: openai/o3
+limit: 1000
+chunk_size: 100
+parallel: 8
+temperature: 0.2
+output_dir: outputs/

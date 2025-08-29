@@ -1,0 +1,14 @@
+# Grid search configuration for multiple models and prompts
+exp_name: sweep_2025_08_24
+input_dir: /tmp/dm-code_contests_trimmed
+prompts:
+  - prompts/o3_helpers_v1.txt
+  # - prompts/o3_helpers_v2.txt  # Add more prompt variations
+models:
+  - openai/o3
+  # - anthropic/claude-4-opus-20250514  # Uncomment when available
+limit: 500
+chunk_size: 100
+parallel: 4
+temperature: 0.3
+output_dir: outputs/
